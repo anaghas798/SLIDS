@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLIDS — Analysis Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Animated background -->
+    <div class="bg-animation">
+        <div class="bg-circle circle1"></div>
+        <div class="bg-circle circle2"></div>
+        <div class="bg-circle circle3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="nav-logo">⚖️</div>
+            <div class="nav-brand-text">
+                <span class="nav-brand">SLIDS</span>
+                <span class="nav-sub">Legal AI</span>
+            </div>
+        </div>
+        <a href="/" class="nav-back">← Analyze Another</a>
+    </nav>
+
+    <!-- Results -->
+    <div class="results-container" id="resultsContainer">
+        <div class="loading-full">
+            <div class="spinner"></div>
+            <p>Analyzing your document...</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-brand">⚖️ SLIDS</div>
+        <p>Semantic Legal Inconsistency Detection System</p>
+        
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/results.js') }}"></script>
+
+</body>
+</html>

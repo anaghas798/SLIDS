@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLIDS — Semantic Legal Inconsistency Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Animated background -->
+    <div class="bg-animation">
+        <div class="bg-circle circle1"></div>
+        <div class="bg-circle circle2"></div>
+        <div class="bg-circle circle3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="nav-logo">⚖️</div>
+            <div class="nav-brand-text">
+                <span class="nav-brand">SLIDS</span>
+                <span class="nav-sub">Legal AI</span>
+            </div>
+       
+       
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-tag">🤖 Powered by AI + NLP</div>
+        <h1>
+            Analyse Legal Documents
+            <span class="gradient-text">Intelligently</span>
+        </h1>
+        <p class="hero-sub">
+            Upload any legal document and SLIDS instantly detects contradictions,
+            missing clauses, simplifies legal jargon and suggests fixes.
+        </p>
+        <div class="hero-stats">
+            <div class="stat">
+                <span class="stat-num">6+</span>
+                <span class="stat-label">Analysis Layers</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-num">AI</span>
+                <span class="stat-label">Powered Detection</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-num">100%</span>
+                <span class="stat-label">Privacy Safe</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section">
+        <div class="upload-card">
+            <div class="upload-card-header">
+                <h2>Upload Your Document</h2>
+                <p>Supports PDF, DOCX, TXT and handwritten scans</p>
+            </div>
+
+            <!-- Toggle -->
+            <div class="toggle-group">
+                <button class="toggle-btn active" id="btn-typed"
+                    onclick="setType('typed')">
+                    📄 Typed Document
+                </button>
+                <button class="toggle-btn" id="btn-handwritten"
+                    onclick="setType('handwritten')">
+                    ✍️ Handwritten Scan
+                </button>
+            </div>
+
+            <!-- Dropzone -->
+            <div class="dropzone" id="dropzone"
+                ondrop="handleDrop(event)"
+                ondragover="handleDragOver(event)"
+                ondragleave="handleDragLeave(event)"
+                onclick="document.getElementById('fileInput').click()">
+                <div class="drop-inner">
+                    <div class="drop-icon">📂</div>
+                    <p class="drop-text">Drag and drop your file here</p>
+                    <p class="drop-sub">or click to browse</p>
+                    <div class="drop-formats">
+                        PDF &nbsp;•&nbsp; DOCX &nbsp;•&nbsp;
+                        TXT &nbsp;•&nbsp; JPG &nbsp;•&nbsp; PNG
+                    </div>
+                    <p class="file-name" id="fileName"></p>
+                </div>
+            </div>
+
+            <input type="file" id="fileInput"
+                accept=".pdf,.docx,.txt,.png,.jpg,.jpeg"
+                hidden onchange="handleFileSelect(event)">
+
+            <!-- Preview Section -->
+            <div class="preview-section" id="previewSection"
+                style="display:none">
+                <div class="preview-header">
+                    <span class="preview-title" id="previewTitle">
+                        📄 Document Preview
+                    </span>
+                    <button class="preview-close"
+                        onclick="clearPreview()">✕ Remove</button>
+                </div>
+
+                <!-- Image preview for handwritten -->
+                <div id="imagePreview" style="display:none">
+                    <img id="previewImg" src="" alt="Uploaded document"
+                        style="width:100%; border-radius:8px;
+                        max-height:300px; object-fit:contain;"/>
+                </div>
+
+                <!-- Text DOCX PDF preview -->
+                <div id="textPreview" style="display:none">
+                    <div id="previewText" class="text-preview-box"></div>
+                </div>
+            </div>
+
+            <!-- Analyze button -->
+            <button class="analyze-btn" id="analyzeBtn"
+                onclick="analyzeDocument()" disabled>
+                <span class="btn-icon">🔍</span>
+                <span class="btn-text">Analyze Document</span>
+                <span class="btn-arrow">→</span>
+            </button>
+
+            <!-- Loading state -->
+            <div class="loading" id="loading" style="display:none">
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <p id="loadingText">Reading your document...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="features-header">
+            <h2>Everything SLIDS Does</h2>
+            <p>Six powerful layers of legal document intelligence</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon-wrap red">🔴</div>
+                <h3>Conflict Detection</h3>
+                <p>Finds clauses that directly contradict each other
+                using deep semantic AI analysis</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-wrap orange">⚠️</div>
+                <h3>Missing Clause Alert</h3>
+                <p>Flags important clauses completely absent
+                from your document</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-wrap yellow">🟡</div>
+                <h3>Jargon Simplifier</h3>
+                <p>Converts complex legal language into plain
+                English anyone can understand</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-wrap green">✏️</div>
+                <h3>Fix Suggestions</h3>
+                <p>Doesn't just detect problems — suggests exactly
+                how to rewrite and resolve them</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-wrap blue">📊</div>
+                <h3>Health Dashboard</h3>
+                <p>Visual health score with complete breakdown
+                of your document's legal quality</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon-wrap purple">✍️</div>
+                <h3>Handwriting Support</h3>
+                <p>Reads and analyses handwritten agreements
+                using advanced OCR technology</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-it-works">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">01</div>
+                <h3>Upload</h3>
+                <p>Upload your legal document in any format</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-num">02</div>
+                <h3>Analyse</h3>
+                <p>AI runs 6 layer deep analysis instantly</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-num">03</div>
+                <h3>Review</h3>
+                <p>Get full report with fixes and health score</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-brand">⚖️ SLIDS</div>
+        <p>Semantic Legal Inconsistency Detection System</p>
+        
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

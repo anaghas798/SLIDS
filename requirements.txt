@@ -1,0 +1,16 @@
+flask
+pdfplumber
+pymupdf
+python-docx
+pytesseract
+pillow
+opencv-python
+spacy
+sentence-transformers
+transformers
+torch
+numpy
+pandas
+python-dotenv
+sqlalchemy
+reportlab
